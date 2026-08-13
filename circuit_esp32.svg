@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">
+  <defs>
+    <style>
+      .lbl   { font-size:15px; fill:#1b2430; }
+      .lblb  { font-size:15px; fill:#1b2430; font-weight:700; }
+      .pin   { font-size:13.5px; fill:#0f1720; font-weight:700; }
+      .small { font-size:12.5px; fill:#5b6675; }
+      .title { font-size:25px; fill:#0f1720; font-weight:700; }
+      .sub   { font-size:14px; fill:#5b6675; }
+      .wire  { fill:none; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+      .board { fill:#222b36; stroke:#0d1319; stroke-width:2; }
+      .pad   { fill:#f0c419; stroke:#8a7310; stroke-width:1; }
+      .chip  { fill:#39434f; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="820" fill="#ffffff"/>
+
+  <text class="title" x="40" y="48">ESP32 Deauther — wiring</text>
+  <text class="sub"   x="40" y="72">ESP32 DevKitC / WROOM-32  ·  SSD1306 128×64 OLED (I²C)  ·  3 push buttons</text>
+  <line x1="40" y1="88" x2="1240" y2="88" stroke="#dde3ea" stroke-width="2"/>
+
+  <!-- ================= ESP32 BOARD ================= -->
+  <rect class="board" x="300" y="150" width="215" height="415" rx="9"/>
+  <rect class="chip"  x="330" y="175" width="120" height="70" rx="4"/>
+  <text x="390" y="215" text-anchor="middle" font-size="12" fill="#9fb0c4">ESP32-WROOM-32</text>
+  <rect x="352" y="505" width="60" height="34" rx="3" fill="#39434f"/>
+  <text x="382" y="527" text-anchor="middle" font-size="11" fill="#9fb0c4">USB</text>
+  <text x="407" y="140" text-anchor="middle" class="lblb">ESP32 DevKitC</text>
+
+  <!-- onboard LED -->
+  <circle cx="470" cy="196" r="7" fill="#4da3ff" stroke="#1c4f86" stroke-width="1.5"/>
+  <text x="470" y="176" text-anchor="middle" font-size="11" fill="#9fb0c4">LED</text>
+  <text x="470" y="232" text-anchor="middle" font-size="10.5" fill="#7d8b9c">GPIO2</text>
+
+  <!-- right-edge pads (to OLED) -->
+  <g>
+    <rect class="pad" x="503" y="264" width="24" height="12" rx="2"/><text class="pin" x="495" y="274" text-anchor="end">3V3</text>
+    <rect class="pad" x="503" y="294" width="24" height="12" rx="2"/><text class="pin" x="495" y="304" text-anchor="end">GND</text>
+    <rect class="pad" x="503" y="324" width="24" height="12" rx="2"/><text class="pin" x="495" y="334" text-anchor="end">GPIO21</text>
+    <rect class="pad" x="503" y="354" width="24" height="12" rx="2"/><text class="pin" x="495" y="364" text-anchor="end">GPIO22</text>
+  </g>
+
+  <!-- left-edge pads (to buttons) -->
+  <g>
+    <rect class="pad" x="288" y="404" width="24" height="12" rx="2"/><text class="pin" x="320" y="414">GPIO14</text>
+    <rect class="pad" x="288" y="444" width="24" height="12" rx="2"/><text class="pin" x="320" y="454">GPIO27</text>
+    <rect class="pad" x="288" y="484" width="24" height="12" rx="2"/><text class="pin" x="320" y="494">GPIO13</text>
+  </g>
+
+  <!-- ================= OLED ================= -->
+  <rect x="880" y="180" width="300" height="200" rx="8" fill="#1b3a5c" stroke="#0d2036" stroke-width="2"/>
+  <rect x="900" y="228" width="260" height="132" rx="3" fill="#050d16"/>
+  <text x="1030" y="286" text-anchor="middle" font-size="21" fill="#48d5f5" font-family="monospace">128 x 64</text>
+  <text x="1030" y="316" text-anchor="middle" font-size="15" fill="#48d5f5" font-family="monospace">SSD1306</text>
+  <text x="1030" y="405" text-anchor="middle" class="lblb">0.96" OLED  ·  I²C  ·  addr 0x3C</text>
+
+  <!-- OLED pads along the top -->
+  <g>
+    <rect class="pad" x="906"  y="192" width="13" height="24" rx="2"/><text class="pin" x="912"  y="172" text-anchor="middle">GND</text>
+    <rect class="pad" x="956"  y="192" width="13" height="24" rx="2"/><text class="pin" x="962"  y="172" text-anchor="middle">VCC</text>
+    <rect class="pad" x="1006" y="192" width="13" height="24" rx="2"/><text class="pin" x="1012" y="172" text-anchor="middle">SCL</text>
+    <rect class="pad" x="1056" y="192" width="13" height="24" rx="2"/><text class="pin" x="1062" y="172" text-anchor="middle">SDA</text>
+  </g>
+
+  <!-- ================= WIRES: ESP32 -> OLED ================= -->
+  <!-- 3V3 -> VCC (red) -->
+  <polyline class="wire" stroke="#e03131" points="527,270 700,270 700,140 962,140 962,192"/>
+  <!-- GND -> GND (black) -->
+  <polyline class="wire" stroke="#1b2430" points="527,300 680,300 680,124 912,124 912,192"/>
+  <!-- GPIO21 -> SDA (blue) -->
+  <polyline class="wire" stroke="#1971c2" points="527,330 740,330 740,156 1062,156 1062,192"/>
+  <!-- GPIO22 -> SCL (green) -->
+  <polyline class="wire" stroke="#2f9e44" points="527,360 760,360 760,172 1012,172 1012,192"/>
+
+  <!-- ================= BUTTONS ================= -->
+  <g>
+    <!-- UP -->
+    <rect x="300" y="640" width="86" height="86" rx="9" fill="#2b3440" stroke="#141b23" stroke-width="2"/>
+    <circle cx="343" cy="683" r="26" fill="#d64545" stroke="#8f2020" stroke-width="2"/>
+    <text x="343" y="689" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">UP</text>
+    <text x="343" y="754" text-anchor="middle" class="small">GPIO14</text>
+    <!-- DOWN -->
+    <rect x="460" y="640" width="86" height="86" rx="9" fill="#2b3440" stroke="#141b23" stroke-width="2"/>
+    <circle cx="503" cy="683" r="26" fill="#4a5563" stroke="#252d38" stroke-width="2"/>
+    <text x="503" y="689" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">DOWN</text>
+    <text x="503" y="754" text-anchor="middle" class="small">GPIO27</text>
+    <!-- OK -->
+    <rect x="620" y="640" width="86" height="86" rx="9" fill="#2b3440" stroke="#141b23" stroke-width="2"/>
+    <circle cx="663" cy="683" r="26" fill="#3d9a50" stroke="#1f6b30" stroke-width="2"/>
+    <text x="663" y="689" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">OK</text>
+    <text x="663" y="754" text-anchor="middle" class="small">GPIO13</text>
+  </g>
+
+  <!-- button signal wires (left leg -> GPIO) -->
+  <polyline class="wire" stroke="#c2255c" points="300,660 250,660 250,410 288,410"/>
+  <polyline class="wire" stroke="#f08c00" points="460,660 430,660 430,600 230,600 230,450 288,450"/>
+  <polyline class="wire" stroke="#1098ad" points="620,660 590,660 590,580 210,580 210,490 288,490"/>
+
+  <!-- common ground rail (right leg -> GND) -->
+  <polyline class="wire" stroke="#1b2430" points="386,706 420,706 420,790 790,790 790,300 680,300"/>
+  <polyline class="wire" stroke="#1b2430" points="546,706 580,706 580,790"/>
+  <polyline class="wire" stroke="#1b2430" points="706,706 740,706 740,790"/>
+  <circle cx="580" cy="790" r="5" fill="#1b2430"/>
+  <circle cx="740" cy="790" r="5" fill="#1b2430"/>
+  <text x="800" y="795" class="small">common GND rail — every button's second leg</text>
+
+  <!-- ================= LEGEND ================= -->
+  <rect x="880" y="450" width="360" height="196" rx="8" fill="#f6f8fa" stroke="#dde3ea" stroke-width="1.5"/>
+  <text class="lblb" x="900" y="478">Connections</text>
+  <g class="lbl" font-size="14">
+    <line x1="900" y1="494" x2="928" y2="494" stroke="#e03131" stroke-width="3.5"/><text x="938" y="499">3V3      →  OLED VCC</text>
+    <line x1="900" y1="518" x2="928" y2="518" stroke="#1b2430" stroke-width="3.5"/><text x="938" y="523">GND      →  OLED GND + buttons</text>
+    <line x1="900" y1="542" x2="928" y2="542" stroke="#1971c2" stroke-width="3.5"/><text x="938" y="547">GPIO21  →  OLED SDA</text>
+    <line x1="900" y1="566" x2="928" y2="566" stroke="#2f9e44" stroke-width="3.5"/><text x="938" y="571">GPIO22  →  OLED SCL</text>
+    <line x1="900" y1="590" x2="928" y2="590" stroke="#c2255c" stroke-width="3.5"/><text x="938" y="595">GPIO14  →  UP button</text>
+    <line x1="900" y1="614" x2="928" y2="614" stroke="#f08c00" stroke-width="3.5"/><text x="938" y="619">GPIO27  →  DOWN button</text>
+    <line x1="900" y1="638" x2="928" y2="638" stroke="#1098ad" stroke-width="3.5"/><text x="938" y="643">GPIO13  →  OK button</text>
+  </g>
+
+  <!-- ================= NOTES ================= -->
+  <rect x="40" y="150" width="230" height="180" rx="8" fill="#fff9e6" stroke="#f0c419" stroke-width="1.5"/>
+  <text class="lblb" x="58" y="177" font-size="14">⚠  Changed from ESP8266</text>
+  <text class="small" x="58" y="201">SDA  D1/GPIO5  →  GPIO21</text>
+  <text class="small" x="58" y="221">SCL  D2/GPIO4  →  GPIO22</text>
+  <text class="small" x="58" y="241">DOWN D6/GPIO12 →  GPIO27</text>
+  <text class="small" x="58" y="271" fill="#a06a00">GPIO12 is a strapping pin.</text>
+  <text class="small" x="58" y="289" fill="#a06a00">Held high at boot it selects</text>
+  <text class="small" x="58" y="307" fill="#a06a00">1.8 V flash and the board</text>
+  <text class="small" x="58" y="325" fill="#a06a00">will not start. Do not use it.</text>
+
+  <rect x="40" y="352" width="230" height="132" rx="8" fill="#eef6ff" stroke="#a9cdf5" stroke-width="1.5"/>
+  <text class="lblb" x="58" y="379" font-size="14">No resistors needed</text>
+  <text class="small" x="58" y="403">Each button: one leg to the</text>
+  <text class="small" x="58" y="421">GPIO, the other to GND.</text>
+  <text class="small" x="58" y="439">Internal pull-ups are enabled</text>
+  <text class="small" x="58" y="457">in software, so the pin reads</text>
+  <text class="small" x="58" y="475">LOW when pressed.</text>
+
+  <text class="small" x="40" y="690">OLED VCC goes to 3V3, not 5V.</text>
+  <text class="small" x="40" y="710">If the display stays blank, try</text>
+  <text class="small" x="40" y="730">address 0x3D in config.h.</text>
+</svg>

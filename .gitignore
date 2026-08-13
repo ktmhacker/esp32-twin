@@ -1,0 +1,25 @@
+# toolchain fetched by esp32_deauther/tools/flash.sh (34 MB)
+esp32_deauther/tools/.bin/
+
+# build output - regenerate with flash.sh
+build/
+*.elf
+*.map
+*.bin
+*.o
+*.a
+
+# captured credentials must NEVER be committed
+creds.txt
+*creds*.txt
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# PlatformIO
+.pio/
